@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>خارطة طريق الاقتصاد المجدد | أبو وتين</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        body {
+            font-family: 'IBM Plex Sans Arabic', sans-serif;
+            background-color: #f8fafc;
+        }
+        .card-transition {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        /* إعدادات الطباعة */
+        @media print {
+            .no-print { display: none !important; }
+            body { background-color: white; color: black; }
+            .card { break-inside: avoid; border: 1px solid #ddd; box-shadow: none; margin-bottom: 20px; }
+            .expanded-content { display: block !important; opacity: 1 !important; height: auto !important; }
+        }
+        /* تأثيرات إضافية */
+        .glass-header {
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(10px);
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased min-h-screen flex flex-col">
+
+    <nav class="glass-header text-white sticky top-0 z-50 border-b border-slate-700 shadow-lg no-print">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <div class="bg-emerald-500 p-2 rounded-lg shadow-glow">
+                    <i data-lucide="graduation-cap" class="w-6 h-6 text-white"></i>
+                </div>
+                <div>
+                    <h1 class="text-lg font-bold leading-tight">الاقتصاد المجدد</h1>
+                    <p class="text-xs text-slate-400">المسار المعرفي لأبي وتين</p>
+                </div>
+            </div>
+            
+            <div class="flex items-center gap-4">
+                <div class="text-left hidden sm:block">
+                    <p class="text-xs text-emerald-400 font-bold mb-1">نسبة الإنجاز</p>
+                    <div class="w-32 h-2 bg-slate-700 rounded-full overflow-hidden">
+                        <div id="progressBar" class="h-full bg-emerald-500 transition-all duration-1000" style="width: 0%"></div>
+                    </div>
+                </div>
+                <span id="progressText" class="text-sm font-mono font-bold text-white bg-slate-800 px-2 py-1 rounded border border-slate-600">0%</span>
+            </div>
+        </div>
+    </nav>
+
+    <header class="bg-slate-900 text-white py-16 px-4 relative overflow-hidden no-print">
+        <div class="absolute top-0 left-0 w-full h-full opacity-10 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]"></div>
+        <div class="container mx-auto max-w-4xl text-center relative z-10">
+            <span class="inline-block py-1 px-3 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-xs font-bold mb-4">نسخة 2026</span>
+            <h2 class="text-3xl md:text-5xl font-bold mb-6 leading-tight">بناء الملكة الاقتصادية <span class="text-emerald-500">المعاصرة</span></h2>
+            <p class="text-lg text-slate-300 mb-8 max-w-2xl mx-auto leading-relaxed">
+                خارطة طريق تفاعلية تدمج بين الأصالة الفقهية، الأدوات القياسية الحديثة، وتقنيات المستقبل (Fintech & AI).
+            </p>
+            <div class="flex justify-center gap-4">
+                <button onclick="window.print()" class="flex items-center gap-2 bg-slate-800 hover:bg-slate-700 text-slate-200 px-6 py-3 rounded-lg transition border border-slate-700">
+                    <i data-lucide="printer" class="w-4 h-4"></i> طباعة الخارطة
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow container mx-auto px-4 py-12">
+        <div id="cardsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            </div>
+    </main>
+
+    <footer class="bg-slate-900 text-slate-500 py-8 text-center border-t border-slate-800 mt-auto no-print">
+        <div class="container mx-auto">
+            <p class="text-sm">تم التطوير خصيصاً للمجدد الاقتصادي: <span class="text-emerald-500 font-bold">أبو وتين</span></p>
+            <button onclick="resetProgress()" class="mt-4 text-xs text-red-400 hover:text-red-300 underline">إعادة تعيين التقدم</button>
+        </div>
+    </footer>
+
+    <script>
+        // --- 1. البيانات ---
+        const courses = [
+            {
+                id: 1,
+                title: "النظرية الكلية",
+                icon: "trending-up",
+                core: "نقد النماذج الغربية: كيف يعمل الاقتصاد بلا سعر فائدة؟ فهم (IS-LM) ليس لتطبيقه، بل لتفكيكه واستبدال المتغير (r) بمتغيرات إسلامية.",
+                tech: "الاقتصاد الرقمي الكلي: كيف تؤثر العملات الرقمية للبنوك المركزية (CBDCs) على السياسة النقدية؟ والذكاء الاصطناعي في التنبؤ بالأزمات.",
+                fluff: "الحفظ الصمي للمعادلات الكينزية القديمة. ركز على 'فلسفة المعادلة' لا حفظ رموزها.",
+                strategy: "الحوار النقدي: ذاكر وكأنك تناظر 'كينز'. اسأل عند كل فرضية: 'ما هو البديل الإسلامي هنا؟'."
+            },
+            {
+                id: 2,
+                title: "الإحصاء التطبيقي",
+                icon: "bar-chart-3",
+                core: "الاستدلال القياسي (Econometrics): القدرة على قراءة الأوراق البحثية وفهم الإثبات بالأرقام. هذا هو سلاح الباحث المعاصر.",
+                tech: "علم البيانات (Data Science): الإحصاء بوابة تعلم الآلة. الانحدار (Regression) هو أساس الذكاء الاصطناعي التنبؤي.",
+                fluff: "الحساب اليدوي الممل للقوانين. ركز على تفسير المخرجات: ماذا يعني أن معامل الارتباط 0.8؟",
+                strategy: "التطبيق العملي: استخدم R أو Python فوراً لتطبيق كل مفهوم إحصائي تتعلمه."
+            },
+            {
+                id: 3,
+                title: "النظرية الجزئية",
+                icon: "brain-circuit",
+                core: "سلوك المستهلك المسلم: نقد 'الرجل الاقتصادي' الأناني. كيف ندخل 'الإيثار' و'الآخرة' في دالة المنفعة؟",
+                tech: "الاقتصاد السلوكي الرقمي: كيف تستخدم الخوارزميات لتوجيه السلوك (Nudging)؟ وهل يمكن استخدامها للترشيد؟",
+                fluff: "إغراق الطالب في منحنيات السواء المعقدة جداً دون ربطها بالواقع.",
+                strategy: "نظرية الألعاب (Game Theory): افهمها وطبقها على عقود المشاركة والمضاربة لمنع الغش رياضياً."
+            },
+            {
+                id: 4,
+                title: "النقود والمصارف",
+                icon: "coins",
+                core: "حقيقة 'الثمنية': الغوص في جوهر النقد. وفهم هندسة 'خلق النقود' من العدم وأثرها الشرعي.",
+                tech: "التقنية المالية (Fintech) والتمويل اللامركزي (DeFi): هل يحقق البلوك تشين مقاصد الشريعة أكثر من البنوك؟",
+                fluff: "تاريخ البنوك الأوروبية. ركز على 'الهيكلية المالية الحديثة' والفرق بين البنك والمنصة.",
+                strategy: "التفكيك البنيوي: جرد المنتج البنكي من الفائدة، وأعد تركيبه بأدوات الهندسة الإسلامية."
+            },
+            {
+                id: 5,
+                title: "المالية العامة",
+                icon: "landmark",
+                core: "السياسة المالية الشرعية: وظيفة الدولة في الإسلام (التكافل) مقابل الدولة الرأسمالية (الجباية).",
+                tech: "الحوكمة الرقمية (GovTech): استخدام البيانات الضخمة لتوجيه الدعم لمستحقيه بدقة (Targeting).",
+                fluff: "الإجراءات البيروقراطية الشكلية. ركز على فلسفة الإنفاق وأدوات الإيراد.",
+                strategy: "المقارنة النظامية: قارن بين 'أدوات الدين العام' (السندات) وبين 'الصكوك السيادية'."
+            },
+            {
+                id: 6,
+                title: "أحكام الزكاة",
+                icon: "scale",
+                core: "فقه النوازل المالية: فهم زكاة المستجدات (الأسهم، الصناديق، العملات المشفرة).",
+                tech: "زكاة الأصول الرقمية: كيف نحسب زكاة الـ NFTs؟ وهل يمكن خصم الزكاة تلقائياً عبر العقود الذكية؟",
+                fluff: "الخلافات الفقهية في أصناف لم تعد موجودة. ركز على الأصول المعاصرة.",
+                strategy: "الربط المحاسبي: تعلم كيف تحول الحكم الشرعي إلى قيد محاسبي دقيق."
+            }
+        ];
+
+        // --- 2. إدارة الحالة (State Management) ---
+        let expandedCardId = null;
+        let completedCourses = JSON.parse(localStorage.getItem('completedCourses')) || [];
+
+        // --- 3. الوظائف (Functions) ---
+
+        function init() {
+            renderGrid();
+            updateProgressUI();
+            lucide.createIcons();
+        }
+
+        function toggleExpand(id) {
+            // إذا ضغطنا على نفس الكرت المفتوح نغلقه، وإلا نفتح الجديد ونغلق القديم
+            expandedCardId = expandedCardId === id ? null : id;
+            renderGrid();
+            lucide.createIcons(); // إعادة تحميل الأيقونات بعد التحديث
+        }
+
+        function toggleComplete(e, id) {
+            e.stopPropagation(); // منع فتح الكرت عند الضغط على زر الإكمال
+            if (completedCourses.includes(id)) {
+                completedCourses = completedCourses.filter(c => c !== id);
+            } else {
+                completedCourses.push(id);
+            }
+            localStorage.setItem('completedCourses', JSON.stringify(completedCourses));
+            renderGrid();
+            updateProgressUI();
+            lucide.createIcons();
+        }
+
+        function updateProgressUI() {
+            const percentage = Math.round((completedCourses.length / courses.length) * 100);
+            document.getElementById('progressBar').style.width = `${percentage}%`;
+            document.getElementById('progressText').innerText = `${percentage}%`;
+        }
+
+        function resetProgress() {
+            if(confirm('هل أنت متأكد من تصفير العداد؟')) {
+                completedCourses = [];
+                localStorage.removeItem('completedCourses');
+                renderGrid();
+                updateProgressUI();
+                lucide.createIcons();
+            }
+        }
+
+        function renderGrid() {
+            const grid = document.getElementById('cardsGrid');
+            grid.innerHTML = courses.map(course => {
+                const isExpanded = expandedCardId === course.id;
+                const isCompleted = completedCourses.includes(course.id);
+                
+                // تحديد الألوان بناء على الحالة
+                const borderClass = isCompleted ? 'border-emerald-500' : 'border-slate-100';
+                const bgClass = isCompleted ? 'bg-emerald-50/30' : 'bg-white';
+                const iconColor = isCompleted ? 'text-emerald-600' : 'text-slate-600';
+                const checkIcon = isCompleted ? 'check-circle-2' : 'circle';
+                const checkColor = isCompleted ? 'text-emerald-500 fill-emerald-100' : 'text-slate-300 hover:text-slate-400';
+
+                return `
+                <div class="card card-transition ${bgClass} rounded-2xl shadow-sm hover:shadow-md border ${borderClass} overflow-hidden flex flex-col ${isExpanded ? 'md:col-span-2 lg:col-span-3 ring-2 ring-emerald-500 ring-offset-2' : ''}">
+                    
+                    <div class="p-5 cursor-pointer flex flex-col gap-4 relative" onclick="toggleExpand(${course.id})">
+                        <div class="flex justify-between items-start">
+                            <div class="flex items-center gap-4">
+                                <div class="p-3 bg-white rounded-xl shadow-sm border border-slate-100 ${iconColor}">
+                                    <i data-lucide="${course.icon}"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-bold text-slate-800 ${isCompleted ? 'line-through decoration-emerald-500 decoration-2 text-slate-400' : ''}">${course.title}</h3>
+                                    ${!isExpanded ? `<p class="text-sm text-slate-500 mt-1 line-clamp-1">${course.core.substring(0, 50)}...</p>` : ''}
+                                </div>
+                            </div>
+                            
+                            <button onclick="toggleComplete(event, ${course.id})" class="transition-transform active:scale-90" title="حدد كمنجز">
+                                <i data-lucide="${checkIcon}" class="w-8 h-8 ${checkColor}"></i>
+                            </button>
+                        </div>
+                        
+                        <div class="absolute bottom-2 left-4 text-slate-300 transition-transform duration-300 ${isExpanded ? 'rotate-180' : ''}">
+                            <i data-lucide="chevron-down"></i>
+                        </div>
+                    </div>
+
+                    ${isExpanded ? `
+                    <div class="expanded-content bg-slate-50/80 p-6 border-t border-slate-100 animate-in fade-in slide-in-from-top-2 duration-300">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            
+                            <div class="bg-white p-5 rounded-xl border-r-4 border-blue-500 shadow-sm">
+                                <div class="flex items-center gap-2 mb-3 text-blue-700 font-bold">
+                                    <i data-lucide="book-open" class="w-5 h-5"></i> جوهر الملكة
+                                </div>
+                                <p class="text-sm text-slate-600 leading-7">${course.core}</p>
+                            </div>
+
+                            <div class="bg-white p-5 rounded-xl border-r-4 border-purple-500 shadow-sm">
+                                <div class="flex items-center gap-2 mb-3 text-purple-700 font-bold">
+                                    <i data-lucide="cpu" class="w-5 h-5"></i> العدسة التقنية
+                                </div>
+                                <p class="text-sm text-slate-600 leading-7">${course.tech}</p>
+                            </div>
+
+                            <div class="bg-white p-5 rounded-xl border-r-4 border-red-400 shadow-sm opacity-90">
+                                <div class="flex items-center gap-2 mb-3 text-red-600 font-bold">
+                                    <i data-lucide="alert-triangle" class="w-5 h-5"></i> الفخ الأكاديمي
+                                </div>
+                                <p class="text-sm text-slate-600 leading-7">${course.fluff}</p>
+                            </div>
+
+                            <div class="bg-white p-5 rounded-xl border-r-4 border-emerald-500 shadow-sm">
+                                <div class="flex items-center gap-2 mb-3 text-emerald-700 font-bold">
+                                    <i data-lucide="crosshair" class="w-5 h-5"></i> استراتيجية المذاكرة
+                                </div>
+                                <p class="text-sm text-slate-600 leading-7">${course.strategy}</p>
+                            </div>
+                        </div>
+                    </div>
+                    ` : ''}
+                </div>
+                `;
+            }).join('');
+        }
+
+        // --- بدء التشغيل ---
+        init();
+
+    </script>
+</body>
+</html>
